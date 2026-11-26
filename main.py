@@ -15,6 +15,8 @@ INTRO = (
 SECTIONS = [
     Section("Classical cryptosystems",  [frequency.ALGORITHM, affine.ALGORITHM, vigenere.ALGORITHM]),
     Section( "Basic number theory", [cryptomath_menu.BASICS, cryptomath_menu.EXTRAS]),
+    Section("RSA", [cryptomath_menu.PRIMES]),
+
 ]
 
 if __name__ == "__main__":

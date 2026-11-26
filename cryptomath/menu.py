@@ -2,6 +2,7 @@
 Menu description for the cryptomath library.
 
 """
+from cryptomath import primes
 from cryptomath.basics import (
     extended_gcd,
     find_mod_inverse,
@@ -11,7 +12,7 @@ from cryptomath.basics import (
 )
 from cryptomath.matrix import matrix_inverse_mod
 from cryptomath.roots import find_primitive_root, is_primitive_root
-from ui.parsers import integer, matrix, modulus
+from ui.parsers import integer, matrix, modulus, one_of, positive_integer
 from ui.spec import Algorithm, Param, Tool
 
 
@@ -119,6 +120,42 @@ EXTRAS = Algorithm(
             params=[N],
             run=find_primitive_root,
             example={"n": "23"},
+        ),
+    ],
+)
+
+def show_prime(result):
+    return "Prime (probably, for the random tests)." if result else "Composite."
+
+
+NUMBER = Param("n", "Enter n", integer)
+
+
+PRIMES = Algorithm(
+    name="Primes",
+    summary="Primality tests and random primes.",
+    tools=[
+        Tool(
+            name="is_prime(n)",
+            description="Tests n with one of four methods:\n"
+            "  trial            divide by every odd number up to sqrt(n); exact, slow\n"
+            "  fermat           a^(n-1) = 1 (mod n)? fooled by Carmichael numbers\n"
+            "  miller-rabin     a stronger Fermat test; the default for big n\n"
+            "  solovay-strassen compares a^((n-1)/2) with the Jacobi symbol",
+            params=[
+                NUMBER,
+                Param("method", "Method", one_of(list(primes.METHODS))),
+            ],
+            run=primes.is_prime,
+            show=show_prime,
+            example={"n": "2305843009213693951", "method": "miller-rabin"},
+        ),
+        Tool(
+            name="random_prime(b)",
+            description="A random prime with exactly b bits (2^(b-1) <= p < 2^b).",
+            params=[Param("bits", "Number of bits", positive_integer)],
+            run=primes.random_prime,
+            example={"bits": "128"},
         ),
     ],
 )

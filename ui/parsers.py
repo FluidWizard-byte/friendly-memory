@@ -63,3 +63,14 @@ def matrix(raw):
     if not rows or any(len(row) != len(rows) for row in rows):
         raise ValueError("The matrix must be square, e.g. 1 2; 3 4")
     return rows
+
+def one_of(options):
+    """Build a parser that accepts one of the given words (case-insensitive)."""
+
+    def parse(raw):
+        word = raw.strip().lower()
+        if word not in options:
+            raise ValueError(f"Please type one of: {', '.join(options)}.")
+        return word
+
+    return parse
