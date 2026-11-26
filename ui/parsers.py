@@ -49,3 +49,17 @@ def coprime_to(m):
         return n
 
     return parse
+
+def matrix(raw):
+    """A square matrix typed as rows separated by ';', e.g. '1 2; 3 4'."""
+    try:
+        rows = [
+            [int(x) for x in row.replace(",", " ").split()] for row in raw.split(";")
+        ]
+    except ValueError:
+        raise ValueError(
+            "Use whole numbers, rows separated by ';', e.g. 1 2; 3 4"
+        ) from None
+    if not rows or any(len(row) != len(rows) for row in rows):
+        raise ValueError("The matrix must be square, e.g. 1 2; 3 4")
+    return rows
