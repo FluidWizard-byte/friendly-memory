@@ -2,7 +2,7 @@
 Menu description for the cryptomath library.
 
 """
-from cryptomath import primes
+from cryptomath import factoring, primes
 from cryptomath.basics import (
     extended_gcd,
     find_mod_inverse,
@@ -160,6 +160,41 @@ PRIMES = Algorithm(
     ],
 )
 
+def factor_with_method(n, method):
+    """One factor with the chosen method, plus the full factorization."""
+    f = factoring.factor(n, method)
+    return n, f, factoring.factorize(n)
+
+
+def show_factor(result):
+    n, f, all_primes = result
+    return (
+        f"Found the factor {f}:  {n} = {f} x {n // f}\n"
+        f"Full factorization:  {' x '.join(str(p) for p in all_primes)}"
+    )
+
+
+FACTORING = Algorithm(
+    name="Factoring",
+    summary="Find the factors of a composite number with one of four methods.",
+    tools=[
+        Tool(
+            name="factor(n, m)",
+            description="Methods:\n"
+            "  fermat  fast when the two factors are close together\n"
+            "  rho     Pollard rho; fast when n has a smallish factor\n"
+            "  p-1     Pollard p-1; fast when p-1 has only small prime factors\n"
+            "  squfof  Shanks's square forms (continued fractions)",
+            params=[
+                Param("n", "Enter a composite n", integer),
+                Param("method", "Method", one_of(list(factoring.METHODS))),
+            ],
+            run=factor_with_method,
+            show=show_factor,
+            example={"n": "1000036000099", "method": "fermat"},
+        ),
+    ],
+)
 if __name__ == "__main__":
     from ui.menu import launch, run_algorithm
 

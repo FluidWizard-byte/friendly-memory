@@ -4,6 +4,7 @@ Cryptology Portfolio main menu.
 """
 from classical import affine, frequency, vigenere
 from cryptomath import menu as cryptomath_menu
+from rsa_cipher import rsa
 from ui.menu import launch, run_main
 from ui.spec import Section
 
@@ -15,8 +16,7 @@ INTRO = (
 SECTIONS = [
     Section("Classical cryptosystems",  [frequency.ALGORITHM, affine.ALGORITHM, vigenere.ALGORITHM]),
     Section( "Basic number theory", [cryptomath_menu.BASICS, cryptomath_menu.EXTRAS]),
-    Section("RSA", [cryptomath_menu.PRIMES]),
-
+    Section("RSA", [cryptomath_menu.PRIMES, cryptomath_menu.FACTORING, rsa.ALGORITHM]),
 ]
 
 if __name__ == "__main__":
