@@ -74,3 +74,14 @@ def one_of(options):
         return word
 
     return parse
+
+def bits(length):
+    """Build a parser for a string of exactly `length` zeros and ones."""
+
+    def parse(raw):
+        text = raw.strip().replace(" ", "")
+        if len(text) != length or any(ch not in "01" for ch in text):
+            raise ValueError(f"Please enter exactly {length} bits (0s and 1s).")
+        return text
+
+    return parse
