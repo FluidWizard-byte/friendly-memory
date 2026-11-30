@@ -85,3 +85,15 @@ def bits(length):
         return text
 
     return parse
+
+def hex_block(bit_count):
+    """Build a parser for exactly bit_count bits written in hexadecimal."""
+    digits = bit_count // 4
+
+    def parse(raw):
+        text = raw.strip().replace(" ", "").upper()
+        if len(text) != digits or any(ch not in "0123456789ABCDEF" for ch in text):
+            raise ValueError(f"Please enter exactly {digits} hex digits (0-9, A-F).")
+        return text
+
+    return parse
