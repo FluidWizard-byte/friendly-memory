@@ -97,3 +97,18 @@ def hex_block(bit_count):
         return text
 
     return parse
+
+def bit_string(raw):
+    """Any non-empty string of 0s and 1s (spaces are ignored)."""
+    text = raw.strip().replace(" ", "")
+    if not text or any(ch not in "01" for ch in text):
+        raise ValueError("Please enter only 0s and 1s, e.g. 10100.")
+    return text
+
+
+def hex_string(raw):
+    """Any non-empty hex string with an even number of digits (whole bytes)."""
+    text = raw.strip().replace(" ", "").upper()
+    if not text or len(text) % 2 or any(ch not in "0123456789ABCDEF" for ch in text):
+        raise ValueError("Please enter hex digits (0-9, A-F), two per byte.")
+    return text
